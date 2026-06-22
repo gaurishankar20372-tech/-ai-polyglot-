@@ -1,0 +1,6 @@
+{
+  "name": "Bhaarati AI - Bharat Lipi Samrat",
+  "description": "A real-time voice-to-voice AI assistant to read, translate, and explain India's ancient, medieval, and modern scripts and languages.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
