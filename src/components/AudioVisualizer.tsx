@@ -45,7 +45,7 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ state, onToggl
           pulseScale: [1, 1.08, 1],
           pulseDuration: 3,
           label: "Active & Listening (सक्रिय)",
-          statusText: "Go ahead, sweetheart, say something! (कुछ बोलिये ना...)",
+          statusText: "I am ready and listening. Please say something! (पूछिए, मैं सुन रही हूँ...)",
           actionText: "Mute",
           icon: <Mic className="w-8 h-8 text-teal-650 animate-pulse" id="btn-mic-idle" />,
         };
@@ -57,7 +57,7 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ state, onToggl
           pulseScale: [1, 1.2, 1],
           pulseDuration: 1.2,
           label: "Bhaarati Hearing You (सुन रही हूँ...)",
-          statusText: "Listening attentively to your beautiful voice...",
+          statusText: "Listening carefully to your request...",
           actionText: "Listening",
           icon: <Sparkles className="w-8 h-8 text-white" id="btn-listening" />,
         };
@@ -97,7 +97,7 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ state, onToggl
           pulseScale: [1, 1.1, 1],
           pulseDuration: 2,
           label: "Connection Error",
-          statusText: "Aww, something glitched, darling. Tap to reset!",
+          statusText: "Something glitched. Please tap to reset and try again!",
           actionText: "Reset",
           icon: <AlertTriangle className="w-8 h-8 text-red-600" id="btn-error" />,
         };

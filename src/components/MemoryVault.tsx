@@ -90,7 +90,7 @@ export const MemoryVault: React.FC<MemoryVaultProps> = ({
                 exit={{ opacity: 0 }}
                 className="text-center py-6 border border-slate-205 border-dashed rounded-xl bg-slate-50 text-slate-500 text-xs italic font-semibold"
               >
-                "My mind is currently pristine, handsome. Tell me some secrets! (कुछ रहस्य बताइये ना)"
+                "My memory vault is currently pristine. Please tell me some facts or historical context to remember! (स्मृति में जोड़ने के लिए लिखें)"
               </motion.div>
             ) : (
               memories.map((m) => (

@@ -21,7 +21,17 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [stream, setStream] = useState<MediaStream | null>(null);
-  const [selectedLanguage, setSelectedLanguage] = useState<string>("Hindi");
+  const [selectedLanguage, setSelectedLanguage] = useState<string>("Hindi (हिंदी)");
+
+  const setVideoRef = React.useCallback((el: HTMLVideoElement | null) => {
+    (videoRef as any).current = el;
+    if (el && stream) {
+      el.srcObject = stream;
+      el.play().catch((err) => {
+        console.warn("Auto-play failed, playing on loadedmetadata fallback", err);
+      });
+    }
+  }, [stream]);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState<boolean>(false);
 
@@ -68,22 +78,41 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
         stream.getTracks().forEach((track) => track.stop());
       }
 
-      const mediaStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "environment" },
-        audio: false,
-      });
+      let mediaStream: MediaStream;
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: false,
+        });
+      } catch (e) {
+        console.warn("Back camera environment request failed, falling back to any available video stream", e);
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false,
+        });
+      }
 
       setStream(mediaStream);
       setIsStreaming(true);
 
+      // Bind immediately if element is already available
       if (videoRef.current) {
         videoRef.current.srcObject = mediaStream;
+        videoRef.current.play().catch(e => console.warn("Video play failed:", e));
       }
     } catch (err: any) {
       console.error("Camera access error:", err);
-      setCameraError("Aww sweetie, I couldn't open your camera. Make sure you gave permission or select a photo instead!");
+      setCameraError("I couldn't open your camera. Please ensure camera permissions are granted, or select a photo instead!");
     }
   };
+
+  // Ensure the stream is bound and played as soon as it mounts
+  React.useEffect(() => {
+    if (isStreaming && stream && videoRef.current) {
+      videoRef.current.srcObject = stream;
+      videoRef.current.play().catch(e => console.warn("Video play failed on effect mount:", e));
+    }
+  }, [isStreaming, stream]);
 
   const stopCamera = () => {
     if (stream) {
@@ -227,25 +256,21 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
                   <Video className="w-4 h-4" />
                   Use Camera
                 </button>
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={isAnalyzing}
-                  className="bg-white hover:bg-slate-50 text-slate-800 font-sans text-xs font-bold px-5 py-2.5 rounded-xl flex items-center gap-2 transition-all cursor-pointer border border-slate-300 shadow-sm active:scale-95 disabled:opacity-50"
+                <label
+                  className={`bg-white hover:bg-slate-50 text-slate-800 font-sans text-xs font-bold px-5 py-2.5 rounded-xl flex items-center gap-2 transition-all cursor-pointer border border-slate-300 shadow-sm active:scale-95 ${isAnalyzing ? "opacity-50 pointer-events-none" : ""}`}
                   id="btn-upload-file"
                 >
-                  <ImageIcon className="w-4 h-4" />
-                  Upload Photo
-                </button>
+                  <ImageIcon className="w-4 h-4 text-teal-650" />
+                  <span>Upload Photo</span>
+                  <input
+                    type="file"
+                    onChange={handleFileUpload}
+                    accept="image/*"
+                    className="hidden"
+                    disabled={isAnalyzing}
+                  />
+                </label>
               </div>
-              <input
-                type="file"
-                ref={fileInputRef}
-                onChange={handleFileUpload}
-                accept="image/*"
-                className="hidden"
-                id="hidden-file-input"
-              />
             </motion.div>
           ) : (
             /* Inside video stream play area */
@@ -258,9 +283,13 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
               id="camera-viewfinder"
             >
               <video
-                ref={videoRef}
+                ref={setVideoRef}
                 autoPlay
                 playsInline
+                muted
+                onLoadedMetadata={(e) => {
+                  e.currentTarget.play().catch(err => console.warn("Loadedmetadata play failed:", err));
+                }}
                 className="w-full h-full object-cover"
               />
 
@@ -330,7 +359,7 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
               Deciphering Ancient Inscription...
             </p>
             <p className="text-xs text-rose-600 mt-1.5 font-sans font-bold italic text-center px-4">
-              "Bhaarati is translating the tablet shapes, darling."
+              "Decoding and translating the character structures for you..."
             </p>
           </div>
         )}

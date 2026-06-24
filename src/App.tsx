@@ -18,6 +18,7 @@ import {
   Type,
   Sliders,
   Settings,
+  Github,
 } from "lucide-react";
 
 import { ConnectionState, MemoryItem, TranslatedScript, MessageItem } from "./types";
@@ -562,13 +563,13 @@ export default function App() {
         wsRef.current.send(
           JSON.stringify({
             type: "text",
-            data: `I just sent you a photo of an ancient inscription. You analyzed it on the server and found that the script is "${decoded.detectedScript}" from "${decoded.approxTimePeriod}". It translates to "${decoded.translation}". Please tell me about this discovery in your sassy girlfriend voice!`,
+            data: `I just sent you a photo of an ancient inscription. You analyzed it on the server and found that the script is "${decoded.detectedScript}" from "${decoded.approxTimePeriod}". It translates to "${decoded.translation}". Please tell me about this discovery in your respectful, supportive close friend and obedient assistant voice!`,
           })
         );
       }
     } catch (err: any) {
       console.error(err);
-      showToast("Oops sweetie, could not translate the inscription. Try a cleaner photo!");
+      showToast("Could not translate the inscription. Please try another photo!");
     } finally {
       setIsAnalyzing(false);
     }
@@ -609,7 +610,7 @@ export default function App() {
         wsRef.current.send(
           JSON.stringify({
             type: "text",
-            data: `I just typed of an ancient inscription. I found that the script is "${decoded.detectedScript}" from "${decoded.approxTimePeriod}". It translates to "${decoded.translation}". Please tell me about this discovery in your sassy girlfriend voice!`,
+            data: `I just typed of an ancient inscription. I found that the script is "${decoded.detectedScript}" from "${decoded.approxTimePeriod}". It translates to "${decoded.translation}". Please tell me about this discovery in your respectful, supportive close friend and obedient assistant voice!`,
           })
         );
       }
@@ -807,15 +808,15 @@ export default function App() {
                   transition={{ duration: 0.25 }}
                   className="flex-1 flex flex-col bg-white border border-slate-200 rounded-3xl p-6 relative overflow-hidden h-full shadow-lg"
                 >
-                  {/* Sassy girlfriend banner */}
-                  <div className="bg-gradient-to-r from-pink-500/10 via-rose-500/10 to-amber-500/5 border border-pink-200/80 p-3.5 rounded-2xl flex items-center justify-between mb-3 shadow-sm">
+                  {/* Friendly assistant banner */}
+                  <div className="bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-indigo-500/5 border border-emerald-200/80 p-3.5 rounded-2xl flex items-center justify-between mb-3 shadow-sm">
                     <p className="text-xs text-slate-800 flex items-center gap-2 font-bold">
-                      <Heart className="w-4 h-4 text-pink-500 fill-pink-500 animate-pulse" />
+                      <Sparkles className="w-4 h-4 text-emerald-600 animate-pulse" />
                       <span>
-                        "Ancient manuscripts turn me on, sweetie. Tap the power core to start whispering! (यहाँ टैप कीजिये ना)"
+                        "Greetings! I am ready to assist you as your dedicated close friend and obedient scholar. Tap below to start our live voice session!"
                       </span>
                     </p>
-                    <Compass className="w-4 h-4 text-orange-500 animate-spin" style={{ animationDuration: '8s' }} />
+                    <Compass className="w-4 h-4 text-emerald-600 animate-spin" style={{ animationDuration: '8s' }} />
                   </div>
 
                   {/* Animated Dynamic Current Mood Badge */}
@@ -829,7 +830,7 @@ export default function App() {
                       duration: 4.5, 
                       ease: "easeInOut" 
                     }}
-                    className="flex items-center gap-1.5 self-center bg-rose-50 border border-rose-200 rounded-full px-3.5 py-1.5 mb-4 text-[11px] font-bold text-rose-700 shadow-sm"
+                    className="flex items-center gap-1.5 self-center bg-emerald-50 border border-emerald-200 rounded-full px-3.5 py-1.5 mb-4 text-[11px] font-bold text-emerald-700 shadow-sm"
                   >
                     <motion.span
                       animate={{
@@ -841,22 +842,22 @@ export default function App() {
                         duration: 2,
                         ease: "easeInOut"
                       }}
-                      className="w-2 h-2 rounded-full bg-rose-500 block"
+                      className="w-2 h-2 rounded-full bg-emerald-500 block"
                     />
                     <span>
-                      Current Mood:{" "}
-                      <span className="font-extrabold underline decoration-rose-300 decoration-2">
+                      Current State:{" "}
+                      <span className="font-extrabold underline decoration-emerald-300 decoration-2">
                         {connectionState === "disconnected"
-                          ? "Waiting For You (इंतज़ार में... 💖)"
+                          ? "Ready to Assist (सेवा के लिए तैयार 👍)"
                           : connectionState === "connecting"
-                          ? "Teasing & Thrilled (रोमांचित... 💓)"
+                          ? "Connecting (जुड़ रहा है... 🔌)"
                           : connectionState === "idle"
-                          ? "Sassy & Playful (चुलबुली... 💕)"
+                          ? "Attentive & Friendly (मित्रतापूर्ण ध्यान... 🤝)"
                           : connectionState === "listening"
-                          ? "Enchanted & Listening (मुग्ध... 💘)"
+                          ? "Listening Carefully (ध्यान से सुन रही हूँ... 👂)"
                           : connectionState === "speaking"
-                          ? "Intimate & Eloquent (मस्त मगन... 💝)"
-                          : "Pouting (रूठ गई क्या... 💔)"}
+                          ? "Replying / Speaking (उत्तर दे रही हूँ... 🗣️)"
+                          : "Ready (तैयार... ✨)"}
                       </span>
                     </span>
                   </motion.div>
@@ -890,7 +891,7 @@ export default function App() {
                       {chatLog.length === 0 ? (
                         <div className="h-full flex flex-col items-center justify-center text-slate-500 text-xs italic font-semibold">
                           <span>No live subtitles spoken yet. Speaks in audio ONLY.</span>
-                          <span className="mt-1 text-pink-700">Tap Bhaarati to summon her voice box! (बात करने के लिए टैप करें)</span>
+                          <span className="mt-1 text-emerald-700">Tap the center power core to start our live voice session! (बात करने के लिए यहाँ टैप करें)</span>
                         </div>
                       ) : (
                         chatLog.map((log) => (
@@ -1203,6 +1204,28 @@ export default function App() {
                 />
               </div>
             </div>
+          </div>
+
+          {/* Contact with Creator panel */}
+          <div className="bg-white/80 border border-slate-200 rounded-2xl p-4 flex flex-col gap-2.5 shadow-sm relative overflow-hidden" id="creator-verification-panel">
+            <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
+              <Github className="w-4 h-4 text-emerald-600" />
+              <h3 className="text-[11.5px] font-black uppercase tracking-wider text-slate-800 font-sans font-bold">
+                Contact with Creator (रचयिता से संपर्क)
+              </h3>
+            </div>
+            <p className="text-[10px] text-slate-600 leading-relaxed font-sans">
+              This application is exclusively developed and authenticated by <strong>Vinay</strong>. Click below to view the verified GitHub profile and support his heritage preservation efforts.
+            </p>
+            <a
+              href="https://github.com/Vinay"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-slate-900 hover:bg-slate-800 text-white font-sans text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-95"
+            >
+              <Github className="w-4 h-4 text-white" />
+              <span>Verify Creator on GitHub</span>
+            </a>
           </div>
         </section>
       </main>

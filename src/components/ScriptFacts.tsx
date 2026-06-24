@@ -148,7 +148,7 @@ Translation: ${facts.translation}`;
           </div>
           <div>
             <h4 className="text-xs font-extrabold text-pink-700 font-mono tracking-wider uppercase mb-1">
-              Bhaarati's Sassy Commentary
+              Bhaarati's Scholarly Insights
             </h4>
             <p className="text-xs text-slate-800 font-sans italic leading-relaxed font-semibold">
               "{facts.historicalSignificance}"
